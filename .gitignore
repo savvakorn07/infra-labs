@@ -1,0 +1,10 @@
+# Настройки Obsidian и локальные файлы
+.obsidian/
+.DS_Store
+Thumbs.db
+
+# Личные учебные конспекты, резюме и черновики (не публикуем в портфолио)
+00_Home.md
+01_Theory/
+05_Interview/
+**/_*_Index.md
