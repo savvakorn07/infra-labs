@@ -22,7 +22,10 @@
 ### 3. Эмуляция сетевых инцидентов в Linux (`04_Incidents/`)
 - [**`incident01_setup.sh`**](04_Incidents/incident01_setup.sh) — Bash-скрипт для развёртывания изолированной топологии **«Касса ↔ Роутер ↔ ЦОД»** на базе **Linux Network Namespaces (`ip netns`, `veth`)** с заложенными сбоями на L3 (`net.ipv4.ip_forward`) и L4 (`iptables DROP`) для отработки live-troubleshooting.
 
-### 4. Технические шпаргалки (`06_Cheatsheets/`)
+### 4. Автоматизация диагностики (`07_Scripts/`)
+- [**`netcheck.py`**](07_Scripts/netcheck.py) — Python-утилита для автоматической пошаговой диагностики сети по уровням OSI (**L1 → L3 → L7 DNS → L4 TCP**) без внешних зависимостей (`python3 netcheck.py <host> [port]`).
+
+### 5. Технические шпаргалки (`06_Cheatsheets/`)
 - [**Linux Networking CLI**](06_Cheatsheets/Linux%20Networking%20CLI.md) — `ip`, `ss`, `ping`, `arping`, `mtr`, `dig`, `nc`, `tcpdump`, `iptables` (NAT), `ip netns`.
 - [**Cisco IOS CLI**](06_Cheatsheets/Cisco%20IOS%20CLI.md) — VLAN, Access/Trunk, Router-on-a-Stick, DHCP/Relay, Static Routing, OSPF, NAT.
 
