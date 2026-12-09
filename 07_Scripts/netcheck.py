@@ -111,6 +111,19 @@ def check_l3_target(target_ip: str) -> bool:
     return False
 
 
+def check_local_sockets(port: int) -> None:
+    rc, out = run_cmd(["ss", "-tulnp"])
+    if rc != 0 or not out:
+        return
+    matches = [line for line in out.splitlines() if f":{port} " in line or line.endswith(f":{port}")]
+    if matches:
+        print(f"  [INFO] Локальные сокеты на порту {port} (ss -tulnp):")
+        for line in matches:
+            print(f"    {line}")
+    else:
+        print(f"  [INFO] Локально на порту {port} ни один процесс не слушает (ss -tulnp).")
+
+
 def check_l4_port(target_ip: str, port: int) -> bool:
     print(f"\n[L4] Проверка TCP-порта {target_ip}:{port}...")
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -122,6 +135,7 @@ def check_l4_port(target_ip: str, port: int) -> bool:
             return True
         if err == errno.ECONNREFUSED:
             print(f"  [FAIL] Connection refused (прилетел TCP RST) -> служба на порту {port} не слушает или слушает только 127.0.0.1.")
+            check_local_sockets(port)
             return False
         print(f"  [FAIL] Ошибка подключения (код {err}: {errno.errorcode.get(err, 'UNKNOWN')}).")
         return False
