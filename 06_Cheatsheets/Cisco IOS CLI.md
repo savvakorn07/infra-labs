@@ -26,7 +26,7 @@ do <команда>                    ! Выполнить show-команду 
 write memory  (или copy run start) ! Сохранить конфигурацию в NVRAM
 ```
 
-## 2. Коммутация L2 и VLAN (Switch)
+## 2. Коммутация L2, VLAN и STP (Switch)
 
 ```ios
 ! Создание VLAN
@@ -38,8 +38,15 @@ exit
 interface FastEthernet0/1
  switchport mode access
  switchport access vlan 10
+ spanning-tree portfast          ! Мгновенный переход в FWD (для DHCP/касс)
+ spanning-tree bpduguard enable  ! Защита от чужих свитчей/петель (err-disabled)
  no shutdown
 exit
+
+! Сделать свитч Root Bridge и включить быстрый RSTP
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10 priority 4096
+```
 
 ! Настройка диапазона портов сразу
 interface range FastEthernet0/1 - 2
@@ -134,6 +141,7 @@ show ip nat translations        ! Таблица активных NAT-транс
 
 ```ios
 show vlan brief                 ! Список VLAN и какие порты в них назначены
+show spanning-tree              ! Состояние STP: кто Root Bridge, роли портов (FWD / BLK)
 show interfaces trunk           ! Список Trunk-портов, Native VLAN и разрешённые VLAN
 show mac address-table          ! Таблица MAC-адресов (CAM-таблица)
 show interfaces status          ! Статус всех портов (connected/notconnect, VLAN, скорость)
